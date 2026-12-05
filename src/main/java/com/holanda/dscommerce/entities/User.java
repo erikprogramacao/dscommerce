@@ -13,32 +13,32 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "tb_user") //customizar o nome da tabela no banco
+@Table(name = "tb_user") // customizar o nome da tabela no banco
 public class User {
-	
+
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY) //gerar o id automaticamente
+	@GeneratedValue(strategy = GenerationType.IDENTITY) // gerar o id automaticamente
 	private Long id;
 	private String name;
-	
-	@Column(unique = true) //evita repetição de email
+
+	@Column(unique = true) // evita repetição de email
 	private String email;
-	private String fone;
+	private String phone;
 	private LocalDate birthDate;
 	private String password;
-	
-	//List pq um user pode ter varios pedidos
-	@OneToMany(mappedBy = "client") //identifica o lado proprietario
+
+	// List pq um user pode ter varios pedidos
+	@OneToMany(mappedBy = "client") // identifica o lado proprietario
 	private List<Order> orders = new ArrayList<>();
-	
+
 	public User() {
 	}
 
-	public User(Long id, String name, String email, String fone, LocalDate birthDate, String password) {
+	public User(Long id, String name, String email, String phone, LocalDate birthDate, String password) {
 		this.id = id;
 		this.name = name;
 		this.email = email;
-		this.fone = fone;
+		this.phone = phone;
 		this.birthDate = birthDate;
 		this.password = password;
 	}
@@ -67,12 +67,12 @@ public class User {
 		this.email = email;
 	}
 
-	public String getFone() {
-		return fone;
+	public String getPhone() {
+		return phone;
 	}
 
-	public void setFone(String fone) {
-		this.fone = fone;
+	public void setPhone(String phone) {
+		this.phone = phone;
 	}
 
 	public LocalDate getBirthDate() {
@@ -91,7 +91,7 @@ public class User {
 		this.password = password;
 	}
 
-	//acessar a lista de orders - NÃO COLOCA SET DE LIST
+	// acessar a lista de orders - NÃO COLOCA SET DE LIST
 	public List<Order> getOrders() {
 		return orders;
 	}

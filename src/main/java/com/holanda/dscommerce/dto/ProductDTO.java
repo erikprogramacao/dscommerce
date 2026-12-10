@@ -1,6 +1,6 @@
 package com.holanda.dscommerce.dto;
 
-import jakarta.persistence.Column;
+import com.holanda.dscommerce.entities.Product;
 
 public class ProductDTO {
 	private Long id;
@@ -10,6 +10,14 @@ public class ProductDTO {
 	private String imgUrl;
 	
 	public ProductDTO(){}
+	
+	public ProductDTO(Product entity) {
+		id = entity.getId();
+		name = entity.getName();
+		description = entity.getDescription();
+		price = entity.getPrice();
+		imgUrl = entity.getImgUrl();
+	}
 
 	public ProductDTO(Long id, String name, String description, Double price, String imgUrl) {
 		this.id = id;
